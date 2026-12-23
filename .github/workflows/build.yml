@@ -1,0 +1,14 @@
+name: Build AU
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+      - run: cmake --build build --config Release --target TwinFilter_AU -j 3
+      - run: ditto -c -k --keepParent build/TwinFilter_artefacts/Release/AU/TwinFilter.component TwinFilter-AU.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TwinFilter-AU
+          path: TwinFilter-AU.zip
